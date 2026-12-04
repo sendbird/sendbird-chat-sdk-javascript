@@ -1435,9 +1435,13 @@ export declare class ConversationHandoff {
    */
   readonly timestamp?: number;
   /**
-   * @description The estimated time when an agent will join.
+   * @description The estimated time when an agent will join, in seconds.
    */
   readonly estimatedAgentJoinAt?: number;
+  /**
+   * @description The time when an agent was first assigned, in seconds. It is `undefined` until an agent is assigned.
+   */
+  readonly firstAgentAssignedAt?: number;
   /**
    * @description The timestamp when the handoff was requested.
    */
@@ -1446,6 +1450,10 @@ export declare class ConversationHandoff {
    * @description The agent currently assigned to the conversation. It is `undefined` when no agent is assigned.
    */
   readonly assignedAgent?: AssignedAgent;
+  /**
+   * @description The Sendbird Desk specific handoff information. It is `undefined` when the server does not provide it (e.g. for non-Desk handoff types).
+   */
+  readonly sendbirdDesk?: SendbirdDeskHandoff;
 }
 
 export declare class ConversationResolution {
@@ -1645,6 +1653,25 @@ export declare class EmojiContainer {
 export declare interface Encryption {
   encrypt: (obj: object) => object;
   decrypt: (encrypted: object) => object;
+}
+
+export declare class EstimatedWaitMessages {
+  /**
+   * @description The language of the messages.
+   */
+  readonly language?: string;
+  /**
+   * @description The message to show while an estimated agent join time is available. It may contain a literal `{remaining_wait}` token, which is not replaced by this SDK.
+   */
+  readonly withTime?: string;
+  /**
+   * @description The message to show while no estimated agent join time is available.
+   */
+  readonly withoutTime?: string;
+  /**
+   * @description The message to show once an agent is assigned.
+   */
+  readonly assigned?: string;
 }
 
 export declare type FailedMessageHandler<T> = (err: Error, message: T | null) => void;
@@ -4846,6 +4873,13 @@ export declare interface SendbirdChatParams<Modules extends Module[]> {
 }
 
 export declare type SendbirdChatWith<Modules extends Module[]> = SendbirdChat & ModuleNamespaces<Modules>;
+
+export declare class SendbirdDeskHandoff {
+  /**
+   * @description The wait messages configured in Sendbird Desk. It is `undefined` when they are not configured.
+   */
+  readonly estimatedWaitMessages?: EstimatedWaitMessages;
+}
 
 /**
  * @description Sendbird SDK error with error code and message.

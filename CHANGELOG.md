@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.22.19 (Dec 04, 2026)
+### Improvements
+- Added `ConversationHandoff.firstAgentAssignedAt` and `ConversationHandoff.sendbirdDesk.estimatedWaitMessages` for Sendbird Desk estimated wait notices
+- Improved stability
+
+### Bug fixes
+- Fixed a bug where a channel list or changelog response could discard previously loaded handoff details for the same conversation when the response omitted the handoff
 ## v4.22.18 (Nov 27, 2026)
 ### Improvements
 - Improved stability

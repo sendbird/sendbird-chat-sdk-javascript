@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.22.20 (Dec 17, 2026)
+### Bug fixes
+- Fixed an issue where reconnecting while a previous WebSocket was still connecting or open left the old socket alive, which could deliver duplicated messages and close the newly connected socket
+  - When an open WebSocket is replaced by a new connection without disconnecting first, a pending `markAsRead()` may now be rejected with `ACK_TIMEOUT` if its acknowledgement does not arrive on the new connection
+- Fixed an issue where a WebSocket could still be opened after a retry loop was halted during its backoff wait
+- Fixed a case where a request whose session expiry arrived while a session key refresh was finishing could wait forever instead of being resent after a new refresh
 ## v4.22.19 (Dec 04, 2026)
 ### Improvements
 - Added `ConversationHandoff.firstAgentAssignedAt` and `ConversationHandoff.sendbirdDesk.estimatedWaitMessages` for Sendbird Desk estimated wait notices

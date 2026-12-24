@@ -968,6 +968,7 @@ declare abstract class BaseMessageCollection<
    * @param policy
    * @returns
    * @description Initializes this collection from `startingPoint`.
+   *  If it is called while an initialization is in progress, it does not start another one and gives the results of the one in progress.
    */
   initialize(policy: MessageCollectionInitPolicy): MessageCollectionInitHandler<Message>;
   /**

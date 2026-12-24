@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.22.21 (Dec 24, 2026)
+### Bug fixes
+- Fixed an issue where a WebSocket could be opened with `user_id=undefined` when `disconnect()` was called while `connect()` was in progress
+- Fixed an issue where a login canceled by `disconnect()` or by a login of another user could affect the next login, or never settle
+  - A canceled `connect()` or `authenticate()` is now rejected with `CONNECTION_CANCELED` (800102)
+  - When the app logs out or another user logs in during a reconnection, `onReconnectFailed` is now called before `onDisconnected`
+- Fixed a bug where a message stored by the server stayed `failed` in a `MessageCollection`, or showed as `failed` again when the channel was reopened from the local cache, when its ack was lost and the auto-resend was refused with `900034`
+  - `onMessagesUpdated` is now called with source `SYNC_MESSAGE_FILL` when the reconnect sync delivers a stored message that still has an unsent copy
+- Fixed a bug where calling `initialize()` again on a `MessageCollection` while it was still initializing could drop messages from the collection
+- Fixed a bug where the SDK did not reconnect automatically after `disconnect()` and `connect()` on the same instance, or when connecting again after `setBackgroundState()`
+- Fixed a bug where `setForegroundState()` did not restore automatic reconnection if the app went to background while `connect()` was still preparing
+- Fixed a bug where failed messages were no longer resent automatically if `disconnect()` was called during an automatic resend and the same instance connected again
+- Fixed a bug where the SDK could try to resend a message of the previous user after another user connected on the same instance
 ## v4.22.20 (Dec 17, 2026)
 ### Bug fixes
 - Fixed an issue where reconnecting while a previous WebSocket was still connecting or open left the old socket alive, which could deliver duplicated messages and close the newly connected socket
